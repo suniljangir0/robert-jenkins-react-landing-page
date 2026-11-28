@@ -1,0 +1,27 @@
+ROBERT JENKINS REACT LANDING PAGE - COMPLETION NOTE (Job ID 6yu9lANrLyYmpVibYhtc)
+
+WORK COMPLETED
+- React/Vite landing page: Header (responsive nav, mobile menu, scroll progress, active link), Hero, Approach, Audience, RegistrationForm, Footer with on-page privacy notice, Back-to-top button.
+- CSS Modules only, no inline styles, no external libraries, semantic HTML5, breakpoints at 768px and 480px.
+- CSS-based animations (entrance, scroll-reveal, hover, menu, form states) with prefers-reduced-motion support.
+- Registration form: controlled inputs, client validation, accessible errors, in-flight protection, connected to POST /api/register of the supplied local API.
+
+RUN COMMANDS
+npm install
+python registration_api/server.py     (terminal 1)
+npm run dev                            (terminal 2, http://127.0.0.1:5173)
+npm run build / npm run preview -- --port 5173 / npm run lint
+
+TEST RESULTS (actual, 28 Nov 2026, Chromium via Playwright on Linux)
+- Responsive: no horizontal overflow at 320/390/768/1440px; screenshots in qa/screenshots.
+- Form: empty, invalid email, missing consent, valid POST (201) and duplicate-click cases passed.
+- Lighthouse 13.6.0 on local preview: Performance mobile 99-100 (three runs), desktop 100 (reports in qa/lighthouse).
+- Airbnb ESLint passes (one documented rule change for label association).
+- Full 18-row record: qa/QA_TEST_CASES.csv
+
+LIMITATIONS
+- Firefox and Safari NOT_TESTED.
+- No live deployment URL; reviewable build is in dist/. Lighthouse was measured on a local preview server, not a deployed site, and mobile scores vary slightly between runs.
+- Layout matched visually to the references, not pixel-perfect. Animations, scroll progress bar, active nav state, back-to-top button and Audience highlight pills go beyond the reference. The Audience section follows the written spec because it is not in the PNGs.
+- The API only accepts CORS from http://127.0.0.1:5173.
+- No automated unit tests; no screen reader testing.

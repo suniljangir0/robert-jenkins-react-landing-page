@@ -1,0 +1,24 @@
+.app {
+  min-height: 100vh;
+  background: var(--cloud);
+  color: var(--navy);
+}
+
+.skipLink {
+  position: absolute;
+  left: 16px;
+  top: -64px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--navy);
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: top 0.2s var(--ease-out);
+}
+
+.skipLink:focus {
+  top: 12px;
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}

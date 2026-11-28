@@ -1,0 +1,74 @@
+.button {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  background: var(--navy);
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  box-shadow: 0 10px 24px rgba(17, 43, 56, 0.22);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px) scale(0.92);
+  transition:
+    opacity 0.25s var(--ease-out),
+    visibility 0.25s var(--ease-out),
+    transform 0.28s var(--ease-spring),
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.button:hover {
+  background: var(--teal);
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 14px 28px rgba(19, 125, 120, 0.3);
+}
+
+.button:active {
+  transform: translateY(0) scale(0.96);
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.icon {
+  transition: transform 0.22s var(--ease-out);
+}
+
+.button:hover .icon {
+  transform: translateY(-2px);
+}
+
+@media (min-width: 769px) {
+  .button {
+    right: 28px;
+    bottom: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .icon {
+    transition: none;
+  }
+
+  .button:hover {
+    transform: none;
+  }
+}
